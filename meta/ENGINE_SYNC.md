@@ -8488,3 +8488,24 @@ R-2 補寫成「前一顆 ○ 所記」，而 rollback 改實況不寫記錄（D
 
 **記帳**：
 *   Inbox `I-335`、`I-014` 結。開卡新開 `I-338`。
+
+## Q-150 — 沒有值需要的認領，拿掉（2026-12-02，**受理**；不須裁）
+
+**起因**：`I-325`（Q-143 變異 mG：拿掉 Q-142 的認領，沒有一支探針紅）。用戶先要量（「換換口味」），量完說開一張小卡拿掉。
+
+**量**（`acc/q325`，`q140-ref` detach 在 v0.149.0）：
+*   插樁在每次進入 `read_in_written_records` 時比較前後值的 `content_hash`：全樹 82971 次、`cand149` 38882 次，全是 `same`、`changed` 0。第一輪插樁分兩次寫入，並行時行被交錯（3334 行對不上），改成一次寫完整行重跑；第一輪的記錄檔被自己腳本的 `rm -f` 刪掉。
+*   只拿掉呼叫：`cand149` 讀數、`mcmp`、`tcmp`、conformance、紅線、IO 根同 v0.149.0；全樹紅一支並發競態探針 r3，兩邊各重跑 30 次都綠，另開 `I-339`。
+
+**設計**（`q150-ref` `ee8f9d4`，v0.149.0 之上；`lib.rs` −247）：拿掉呼叫、`read_in_written_records`、快取 `WRITTEN_IN`（含 `forget_kept_records` 清它的那一行）、`WrittenIn`、`written_in`、`found_written_in`、`closes_over_a_frame_with_no_node`、`holds_node`、`written_fields`、`frame_fields`、`literals_reading_as`、`field_written_as`、`records_reading_as`、`own_frame`。拿掉的行與 Q-142 `61cd8ed` 加的行，作為多重集合相同。`PROJECTING_ROOT` 留著。
+
+**沒有探針**：行為不變。受理＝全樹、conformance、紅線、IO 根、`cand149`、四十份掃描與 v0.149.0 逐行相同，編譯警告同一組。
+
+**驗收**（交付 `0d351cd`：`lib.rs` 與 `ee8f9d4` 逐位元組相同；受理 tools `dev` `9408816`）：全樹 **342／3086／0**；警告 21 條同 v0.149.0；conformance **213／213**；Windows 0；紅線、IO 根同；`cand149` `mcmp`、`tcmp` 0 行、讀數同；四十份掃描只差 `q117` 的亂數根。交付方第一輪全樹紅一支同儕測試 r13（`#peer_closed`），驗收方重跑 30 次都綠，另開 `I-340`。
+
+**值得記住的**：
+1.  **「碰得到」不等於「承重」**：Q-143 驗收量到認領仍會進入，就沒拿掉。這次多量一件事——進去之後值有沒有變——才分得出來。
+2.  **並行寫插樁記錄要一次寫完整行**：`writeln!` 對未緩衝的檔可能分兩次 `write`，並行的行程會把行交錯，把 `changed` 藏進壞行裡。
+
+**記帳**：
+*   Inbox `I-325` 結。新開 `I-339`（量測時）、`I-340`（驗收時）。

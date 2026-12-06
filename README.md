@@ -28,7 +28,9 @@
 ;; In n/, verification is not an action, but a convergence in geometric space.
 user: ~payload & @Adult
 
-;; If age doesn't match, 'user' immediately collapses to _|_ (Bottom) with causal tags.
+;; If age doesn't match, the conflict stays in that field: user.age is _|_ (Bottom)
+;; with causal tags, and user.name still reads (an open record keeps a conflict in
+;; its field, SPEC_06 D117; test the field with user.age <= _|_).
 ```
 
 ---

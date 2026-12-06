@@ -28,7 +28,8 @@
 ;; 在 n/ 中，驗證不是一個動作，而是幾何空間的交集收斂
 user: ~payload & @Adult
 
-;; 若 age 不符，user 將立即坍縮為 _|_ (Bottom) 並記錄因果
+;; 若 age 不符，衝突留在那個欄位：user.age 是 _|_ (Bottom) 並記錄因果，user.name 照讀
+;; （開放記錄的衝突留在欄位，SPEC_06 D117；判整個記錄要 user.age <= _|_）
 ```
 
 ---

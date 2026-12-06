@@ -61,7 +61,7 @@ v: <<_.>> |> <<_.>>            ;; 根宇宙以自身為轉換器
 _: v.w.x.a                     ;; "Logic"（路徑導向觀測；v 全量觀測 → %fuel 視界）
 
 ;; 條件收斂
-grade: score >= 60 ? #pass : #fail
+grade: ~%Math./gte (score, 60) ? #pass : #fail   ;; 數值大小用 /gte；`>=` 判型別包含（SYNTAX_06 §2 #5）
 
 ;; 演化中的匿名態射需括號（SYNTAX_11 §4.2）
 r: data |> (x -> x + 1)

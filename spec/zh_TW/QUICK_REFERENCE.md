@@ -194,7 +194,7 @@
 ```nlang
 result: data |> {
     val: $.input + 1
-    status: (val > 100) ? #overflow : #ok
+    status: (~%Math./gt (val, 100)) ? #overflow : #ok   ;; 數值大小用 /gt；`>` 判型別包含（SYNTAX_06 §2 #5）
 }
 ```
 
@@ -211,11 +211,11 @@ sum: (1, 2) |> (p -> $.0 + $.1)            ;; 3
 ext: { ...(1, 2) } |> { s: $.0 + $.1 }     ;; 顯式拆封後才可加欄位
 ```
 
-### 遞迴階乘與終止證明
+### 遞迴階乘與終止證明（表的一列，綁定名換成 `$`；SYNTAX_11 §2 #6）
 ```nlang
 /fact: {
     0: 1
-    n: @int & n * /fact(n - 1)
+    @{ @int & 1.. }: $ * /fact ($ - 1)
 
     %termination_proof: {
         %measure: (n -> n)

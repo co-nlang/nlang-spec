@@ -625,7 +625,7 @@ status: /match @http_code {
 | **`%max_lifting_depth`** | `@int` | `32` | 限制算子升寫深度。 |
 | **`%max_pattern_nodes`** | `@int` | `1024` | 限制模式匹配涉及的最大節點數。 |
 | **`%timeout`** | `@int` \| `#_` | `#_` | 最大觀測時長（ms）；`#_` 表示未綁定。 |
-| **`%len`** | `@int` | N/A | 容器長度或字串字元數。 |
+| **`%len`** | `@int` | N/A | 容器長度或字串字元數。`~%List./len`、`~%Str./len` 與之同義（D137）：清單、元組答同一個數，字串數字元。 |
 | **`%effect`** | `#Tag` | `#pure` | 副作用糾纏標籤（#pure, #io, #nondet, #state, #cached）。 |
 | **`%fmap`** | `@morphism` | N/A | 函子態射介面。 |
 | **`%fold`** | `@morphism` | N/A | 容器折疊介面。 |

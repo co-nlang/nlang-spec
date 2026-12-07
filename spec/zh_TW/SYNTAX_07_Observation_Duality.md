@@ -40,7 +40,7 @@ structural = { "<<" ~ expr ~ ">>" }   ;; 結構態（primary 之一）
 user: { name: "Alice" }
 
 a1: user          ;; { name: "Alice" }（資料落點）
-a2: <<user>>      ;; { name: "Alice", %id: "...", %kind: #data, ... }（幾何本體）
+a2: <<user>>      ;; { name: "Alice", %id: "...", %kind: #combo, ... }（幾何本體）
 ```
 
 自省——不觸發資料坍縮地讀取元資訊：

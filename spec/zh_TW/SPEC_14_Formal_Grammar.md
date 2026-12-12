@@ -178,6 +178,7 @@ range_start = { range_bound }
 range_end = { range_bound }
 range_step = { range_bound }
 range_bound = { atom | path }
+;; 界寫在括號裡（`(3) .. 7`、`n .. (n + 4)`）不是區間：並列的兩個運算元之間 `)` 貼著 `..`、或 `..` 貼著 `(`，是具名的剖析錯誤（D139，SYNTAX_04 §4 #5）
 
 ;; 上下文符號 (Context)
 context = @{ "$" }

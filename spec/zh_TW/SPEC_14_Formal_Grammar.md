@@ -117,6 +117,7 @@ field     = { (field_key ~ ":" ~ expr) | spread_expr }
 expr          = { morphism_expr }
 ;; 註：解析器實作（AST Builder）必須將 `->` 迭代層級手動摺疊為右結合樹 (Right-to-Left)
 morphism_expr = { ternary_expr ~ (!field_start ~ "->" ~ ternary_expr)* } ;; Level 15: Morphism
+;; `->` 的左手邊若是 tuple 或並列、其中有名字，每個元素都要是裸名字；點了名又混了型別、模式、字面、`_`、巢狀 tuple 是具名的剖析錯誤（D140，SYNTAX_11 §2 #7）；文法不動
 ternary_expr  = { pipe_expr ~ (!field_start ~ "?" ~ pipe_expr ~ ":" ~ pipe_expr)? } ;; Level 14: Ternary
 pipe_expr     = { join_expr ~ (!field_start ~ "|>" ~ join_expr)* } ;; Level 13: Pipe
 join_expr     = { cmp_expr ~ (!field_start ~ join_op ~ cmp_expr)* } ;; Level 12: Union / Diff

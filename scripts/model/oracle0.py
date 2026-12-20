@@ -33,6 +33,17 @@ ATOMS = {
     "p":  ("c", "p", "p: (y -> y + b)", "_.c.p 1", {"b"}),
     "l":  ("c", "l", "l: [b]", "_.c.l.0", {"b"}),
     "ra": ("", "ra", "ra: (y -> c.b + y)", "_.ra 1", {"b"}),
+    # round 3 (store form evaluation, meta/oo/store_form.md §1.1): what a call made, the pipe `$`, spreads, two alike
+    "mk": ("", "mk", "mk: (x -> { a: x, m: (y -> y + x) })", "(_.mk 7).a", set()),
+    "q":  ("c", "q", "q: mk b", "_.c.q.m 1", {"mk", "b"}),
+    "pp": ("c", "pp", "pp: b |> { a: $ + 1 }", "_.c.pp.a", {"b"}),
+    "src": ("", "src", "src: { sp: 1, sg: (y -> y + sp) }", "_.src.sg 1", set()),
+    "sr": ("c", "...src", "...src", "_.c.sg 1", {"src"}),
+    "sp": ("c", "sp", "sp: 9", "_.c.sp", set()),
+    "lw": ("c", "lw", 'lw: [~%Io./append_file ("a.log", "x"), ~%Io./append_file ("a.log", "x")]', "_.c.lw.1", set()),
+    "ap": ("", "ap", 'ap: (s -> ~%Io./append_file ("a.log", s))', '_.ap "z"', set()),
+    "u1": ("c", "u1", 'u1: ap "x"', "_.c.u1", {"ap"}),
+    "u2": ("c", "u2", 'u2: ap "x"', "_.c.u2", {"ap"}),
 }
 DOTTED = {"y", "p"}   # written as `c.y: 4`, not `c: { y: 4 }`
 QUIET = ("Nothing to commit", "already in HEAD")
@@ -161,11 +172,13 @@ def main():
     ap.add_argument("--engine", required=True); ap.add_argument("--work", required=True)
     ap.add_argument("--max-atoms", type=int, default=3); ap.add_argument("--jobs", type=int, default=8)
     ap.add_argument("--out", default="oracle0.jsonl"); ap.add_argument("--only", default="")
+    ap.add_argument("--with", dest="with_", default="", help="only programs holding at least one of these atoms")
     ap.add_argument("--max-groups", type=int, default=2, help="groups per schedule for programs of more than three atoms")
     ap.add_argument("--count", action="store_true", help="print the number of programs and schedules and stop")
     ap.add_argument("--closed-only", action="store_true", help="closed programs only")
     a = ap.parse_args()
     ps = list(programs(a.max_atoms, [x for x in a.only.split(",") if x]))
+    if a.with_: ps = [p for p in ps if set(p) & set(a.with_.split(","))]
     if a.closed_only: ps = [p for p in ps if closed(p)]
     if a.count:
         for c in (True, False):

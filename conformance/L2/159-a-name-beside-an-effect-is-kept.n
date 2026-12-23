@@ -1,0 +1,6 @@
+p: "z"
+r2: "z"
+q: ~%Env./get "NLANG_CONFORMANCE_UNSET"
+k: { a: p, b: q }
+k: { a: r2 }
+out: k.a

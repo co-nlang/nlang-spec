@@ -1,0 +1,1 @@
+out: ~%List./sort ([1, "a"])

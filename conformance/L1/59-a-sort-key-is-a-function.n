@@ -1,0 +1,1 @@
+out: [~%List./sort_by ((x -> x.k), [{ k: 2, n: "a" }, { k: 1, n: "b" }, { k: 2, n: "c" }]), ~%List./max_by ((x -> x.k), [{ k: 2, n: "a" }, { k: 2, n: "b" }]), ~%List./min_by ((x -> x.k), [{ k: 1, n: "a" }, { k: 1, n: "b" }])]

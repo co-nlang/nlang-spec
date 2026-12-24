@@ -293,6 +293,8 @@ Level 2 全數向量**;Level 3 義務自 v1.0.0 起。
 | **L2-158** | `158-a-spread-literal-keeps-its-scope` | 展開進來的記錄字面帶自己的詞法作用域：`{ k: 2, ...{ k: 1, q: k } }.q` 讀字面裡的 `k`（2026-12-21 補，store_form §6 第 7 條，D142；開單時即綠、入法看守） | `1` | SPEC_04 §2；`meta/oo/store_form.md` §6 第 7 條 |
 | **L2-159** | `159-a-name-beside-an-effect-is-kept` | 一個記錄分兩筆寫，讀名字的欄位旁邊有做效應的欄位，它仍是讀那個名字的定義（2026-12-23，Q-187 R-6；v0.186.0 讀 `_`，紅） | `"z"` | SPEC_10 §1.1、D46 ①、D118 |
 | **L2-160** | `160-a-type-beside-an-effect-does-not-replace-a-name` | 同上，第二筆寫的是型別：讀到名字的值，不是型別（2026-12-23，Q-187 R-6；v0.186.0 讀型別，紅） | `"z"` | SPEC_10 §1.1、D46 ①、D118 |
+| **L2-161** | `161-a-name-written-last-in-an-outer-record-is-read` | 一個記錄分幾筆寫，內層讀的名字最後才寫進外層那個記錄：讀記錄裡的，不讀根上同名的（2026-12-24，Q-188；v0.187.0 讀 `5`，紅） | `7` | SYNTAX_03 §2 #1、SPEC_04 §2 |
+| **L2-162** | `162-a-spread-expression-keeps-what-its-name-brings` | 展開一個讀名字的運算式，記錄再寫一筆：名字帶來的欄位還在（2026-12-24，Q-188；v0.187.0 讀 `_`，紅） | `1` | SPEC_10 §2.3.1 |
 
 ### 3.3 Level 3(銜尾蛇級)
 

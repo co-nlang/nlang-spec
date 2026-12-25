@@ -128,6 +128,7 @@ Combo 內部的欄位可視性與路徑解析規則（由內而外的詞法溯�
     result: { ...~base, ...~patch }
     ```
 *   **解決策略**：若需覆寫效果，必須使用特權模式的 `#pin` 或在工程層調用 `oo merge --strategy favor_incoming`（詳見 **[REAL_02](./REAL_02_Ouroboros_Protocols.md)**）。
+    `pin` 不能只覆寫展開結果裡的一欄：對 `result.status` 的 pin 會被拒收，要 pin 展開的來源，或 pin 整個 `result`（**[SPEC_10](./SPEC_10_Evolution_and_Commit.md)** §2.2.3，D143）。
 
 ### 3.2 動態鍵 (Dynamic Keys)
 在定義 Combo 時，可以使用匿名集合 `@{}` 作為鍵，這稱為動態鍵。動態鍵本質上是對輸入或查詢的「模式匹配條件」。

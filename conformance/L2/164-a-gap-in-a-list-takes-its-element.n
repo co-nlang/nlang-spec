@@ -1,0 +1,4 @@
+n: 6
+h: { %kind: #list, 0: 1, 2: 4 }
+h.1: n
+out: h

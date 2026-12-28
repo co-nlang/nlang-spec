@@ -1,0 +1,5 @@
+s: 1
+w: { s: 20 }
+w.y: { e: s }
+w.y: { e: s }
+out: w.y.e

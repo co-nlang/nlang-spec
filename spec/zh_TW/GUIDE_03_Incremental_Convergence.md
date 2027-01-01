@@ -427,8 +427,10 @@ Memo key ＝ **(expr 的語法 CAID, frame 的 CAID, context 的 CAID | #open)**
 
 ### 11.5 Strictness 邊界
 
-- **Cocoon ＝ 固化邊界**：本徵態封閉 ⟹ 內容在封箱時定案——cocoon 欄位於構造時
-  force（這是語義，不是最佳化；SPEC_03／SPEC_08 §3.5）。tuple 同理（定長密封）。
+- **Cocoon ＝ 封閉邊界**：本徵態封閉 ⟹ **有哪些欄位**在封箱時定案。讀自己欄位、
+  或展開名字的欄位，和開放 combo 一樣讀交會之後的節點，不在構造時 force（D144，
+  2026-12-27；SPEC_03 §1.2）。沒有讀自己欄位的 cocoon，實作**可以**於構造時 force，
+  讀數相同。tuple 同理（定長密封）。
 - **evolve／commit**：現行 `force_recursive` 於 evolve 期全量固化；惰性化後 commit
   儲存 thunk 本體（開放項可儲存——P3），固化推遲到觀測。REPL 慣例觀測回傳值，
   互動體驗不變。

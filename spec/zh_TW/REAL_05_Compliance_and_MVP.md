@@ -303,6 +303,17 @@ Level 2 全數向量**;Level 3 義務自 v1.0.0 起。
 | **L2-168** | `168-a-spread-name-under-a-type-waits-for-its-source` | 展開帶進來的名字配上型別，來源後到，照樣收窄（2026-12-30，Q-192；v0.191.0 印 `@int`，紅） | `20` | SPEC_10 §2.2.1、§2.3.1 |
 | **L2-169** | `169-a-spread-takes-a-field-as-its-record-reads-it` | 展開一筆相交得到的記錄，拿到的欄位照原記錄讀（2026-12-30，Q-192；v0.191.0 印 `_`，紅） | `20` | SPEC_10 §2.2.1、§2.3.1 |
 | **L2-170** | `170-a-neighbour-read-before-its-source-reads-it` | 欄位讀鄰居的記錄，鄰居裡的名字來源後到，照樣讀到（2026-12-30，Q-192；v0.191.0 印 `_`，紅） | `20` | SPEC_10 §2.2.1、§2.3.1 |
+| **L2-171** | `171-a-closed-record-reads-the-field-it-is-given` | 封閉記錄讀自己的欄位，填值之後照樣讀到（2027-01-01，Q-193，D144；v0.192.0 印 `_`，紅） | `30` | SPEC_03 §1.2 |
+| **L2-172** | `172-a-closed-record-met-equals-the-one-written-out` | 填完值的封閉記錄等於直接寫出來的那一個（2027-01-01，Q-193，D144；v0.192.0 印 `#false`，紅） | `#true` | SPEC_03 §1.2 |
+| **L2-173** | `173-a-closed-record-refuses-a-value-its-reader-denies` | 封閉記錄裡讀者和填入的值矛盾，是 ⊥（2027-01-01，Q-193，D144；v0.192.0 印 `{{ e: 5 m: 6 }}`，紅） | `_\|_` | SPEC_03 §1.2 |
+| **L2-174** | `174-a-function-in-a-closed-record-reads-the-met-field` | 封閉記錄裡的函式讀填入之後的欄位（2027-01-01，Q-193，D144；v0.192.0 印 `_`，紅） | `31` | SPEC_03 §1.2 |
+| **L2-175** | `175-a-rule-in-a-closed-record-reads-the-met-field` | 封閉記錄裡的規則讀填入之後的欄位（2027-01-01，Q-193，D144；v0.192.0 印 `_`，紅） | `31` | SPEC_03 §1.2 |
+| **L2-176** | `176-a-spread-field-of-a-closed-record-is-read-when-met` | 展開帶進封閉記錄的欄位，填值之後照樣讀到（2027-01-01，Q-193，D144；v0.192.0 印 `_`，紅） | `30` | SPEC_03 §1.2 |
+| **L2-177** | `177-a-record-in-a-closed-one-reads-the-node-it-lands-in` | 封閉記錄裡的開放記錄讀它落進的節點（2027-01-01，Q-193，D144；v0.192.0 印 `_`，紅） | `30` | SPEC_03 §1.2 |
+| **L2-178** | `178-a-named-record-in-a-closed-one-reads-the-node-it-lands-in` | 同上，記錄經名字放進去（2027-01-01，Q-193，D144；v0.192.0 印 `5`，紅） | `30` | SPEC_03 §1.2 |
+| **L2-179** | `179-meta-of-a-closed-record-reads-the-met-field` | 封閉記錄的 `%` 欄位讀填入之後的欄位（2027-01-01，Q-193，D144；v0.192.0 印 `_`，紅） | `30` | SPEC_03 §1.2 |
+| **L2-180** | `180-a-name-spread-in-a-closed-record-declares-its-fields` | 封閉記錄展開名字，帶來的欄位可以再寫（2027-01-01，Q-193，D144；v0.192.0 拒收，紅） | `{{ j: 1 q: 30 }}` | SPEC_03 §1.2 |
+| **L2-181** | `181-a-closed-reader-in-a-list-met-by-a-spread` | 串列裡的封閉記錄被展開的元素寫過，讀的名字不丟（2027-01-01，Q-193，D144；v0.192.0 印 `[{{ m: 3 q: _ }}]`，紅） | `[{{ m: 3 q: 30 }}]` | SPEC_03 §1.2 |
 
 ### 3.3 Level 3(銜尾蛇級)
 
